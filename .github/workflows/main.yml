@@ -1,5 +1,14 @@
-  - name: List project files
-    run: |
-      echo "RJ project files:"
-      ls -la
-      echo "Workflow check completed"
+name: RJ Android APK Build
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+jobs:
+build:
+runs-on: ubuntu-latest
+steps:
+- name: Checkout code
+uses: actions/checkout@v4
+- name: Check files
+run: ls -la
