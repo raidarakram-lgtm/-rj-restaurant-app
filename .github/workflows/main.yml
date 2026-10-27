@@ -1,0 +1,5 @@
+  - name: Check files
+    run: |
+      echo "RJ app files:"
+      ls -la
+      echo "This repository currently contains web app files."
