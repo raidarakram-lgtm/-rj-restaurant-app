@@ -1,10 +1,5 @@
-steps:
-  - name: Checkout code
-    uses: actions/checkout@v4
-
-  - name: Check project files
+  - name: List project files
     run: |
-      echo "RJ app files:"
+      echo "RJ project files:"
       ls -la
-      echo "Checking Android project files"
-      find . -maxdepth 4 -type f
+      echo "Workflow check completed"
