@@ -1,5 +1,4 @@
 name: RJ Android APK Build
-
 on:
 workflow_dispatch:
 push:
@@ -12,6 +11,5 @@ runs-on: ubuntu-latest
 steps:
 - name: Checkout code
 uses: actions/checkout@v4
-
-  - name: Check files
-    run: ls -la
+ - name: Check files
+run: ls -la
