@@ -1,7 +1,22 @@
-  - name: Check project files
-    run: |
-      echo "RJ Android App files:"
-      ls -la
-      echo "Searching for Gradle wrapper:"
-      find . -name gradlew
- 
+name: RJ Android APK Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Check project files
+        run: |
+          echo "RJ Android App files:"
+          ls -la
+          echo "Searching for Gradle wrapper:"
+          find . -name gradlew
