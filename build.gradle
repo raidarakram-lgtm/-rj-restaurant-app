@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace 'com.rj.restaurantbilling'
+    namespace 'com.rjmsselreport.rjmsselreport'
     compileSdk 34
 
     sourceSets {
@@ -15,7 +15,7 @@ android {
     }
 
     defaultConfig {
-        applicationId 'com.rj.restaurantbilling'
+        applicationId 'com.rjmsselreport.rjmsselreport'
         minSdk 24
         targetSdk 34
         versionCode 1
