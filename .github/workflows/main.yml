@@ -27,26 +27,12 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Build APK
+            - name: Build APK
         run: |
-          # app/app फोल्डर के अंदर जाएं जहाँ असली एंड्रॉइड ऐप मौजूद है
-          if [ -d "app/app" ]; then
-            cd app/app
-          elif [ -d "app" ]; then
-            cd app
-          fi
-
+          # रूट फोल्डर से ही सीधे gradlew चलाएं (cd करने की जरूरत नहीं है)
           if [ ! -f "gradlew" ]; then
             gradle wrapper --gradle-version 8.7
           fi
           
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
-
-      - name: Upload RJ APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: RJ-Billing-APK
-          path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: error
