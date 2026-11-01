@@ -37,13 +37,13 @@ jobs:
           chmod +x gradlew
           
           if [ -f "settings.gradle" ]; then
-            ./gradlew assembleDebug
+            ./gradlew assembleDebug --stacktrace
           elif [ -f "app/settings.gradle" ]; then
             cd app
-            ../gradlew assembleDebug
+            ../gradlew assembleDebug --stacktrace
           elif [ -f "app/app/settings.gradle" ]; then
             cd app/app
-            ../../gradlew assembleDebug
+            ../../gradlew assembleDebug --stacktrace
           else
             echo "ERROR: settings.gradle not found"
             exit 1
