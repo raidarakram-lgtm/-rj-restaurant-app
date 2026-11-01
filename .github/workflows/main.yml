@@ -1,59 +1,57 @@
-name: RJ Android APK Build
+steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
 
-on:
-  workflow_dispatch:
-  push:
-    branches:
-      - main
+  - name: Set up JDK
+    uses: actions/setup-java@v5
+    with:
+      distribution: temurin
+      java-version: '17'
 
-permissions:
-  contents: read
+  - name: Set up Gradle
+    uses: gradle/actions/setup-gradle@v4
+    with:
+      gradle-version: '8.7'
 
-jobs:
-  build:
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v4
+  - name: Find Android project
+    run: |
+      echo "===== FILES ====="
+      ls -la
+      echo "===== GRADLE SETTINGS ====="
+      find . -maxdepth 6 -type f -name "settings.gradle" -print
+      echo "===== BUILD FILES ====="
+      find . -maxdepth 6 -type f -name "build.gradle" -print
+      echo "===== ANDROID MANIFESTS ====="
+      find . -maxdepth 7 -type f -name "AndroidManifest.xml" -print
 
-      - name: Set up JDK
-        uses: actions/setup-java@v5
-        with:
-          distribution: temurin
-          java-version: '17'
+  - name: Build RJ APK
+    run: |
+      set -e
 
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: '8.7'
+      if [ -f "./gradlew" ]; then
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./settings.gradle" ]; then
+        gradle assembleDebug --stacktrace
+      elif [ -f "./app/gradlew" ]; then
+        cd app
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./app/settings.gradle" ]; then
+        cd app
+        gradle assembleDebug --stacktrace
+      elif [ -f "./app/app/settings.gradle" ]; then
+        cd app/app
+        gradle assembleDebug --stacktrace
+      else
+        echo "ERROR: Android Gradle project settings.gradle was not found."
+        exit 1
+      fi
 
-      - name: Generate Gradle Wrapper & Build APK
-        run: |
-      
-          if [ ! -f "gradlew" ]; then
-            echo "Generating gradle wrapper..."
-            gradle wrapper --gradle-version 8.7
-          fi
-          
-          chmod +x gradlew
-          
-          if [ -f "settings.gradle" ]; then
-            ./gradlew assembleDebug
-          elif [ -f "app/settings.gradle" ]; then
-            cd app
-            ../gradlew assembleDebug
-          elif [ -f "app/app/settings.gradle" ]; then
-            cd app/app
-            ../../gradlew assembleDebug
-          else
-            echo "ERROR: settings.gradle not found"
-            exit 1
-          fi
-
-      - name: Upload RJ APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: RJ-Billing-APK
-          path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: error
+  - name: Upload RJ APK
+    if: success()
+    uses: actions/upload-artifact@v4
+    with:
+      name: RJ-Billing-APK
+      path: '**/build/outputs/apk/debug/*.apk'
+      if-no-files-found: error
