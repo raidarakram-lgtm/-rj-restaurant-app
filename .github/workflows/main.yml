@@ -16,7 +16,7 @@ steps:
 - name: Checkout code
 uses: actions/checkout@v4
 
-  - name: Set up JDK
+    - name: Set up JDK
     uses: actions/setup-java@v5
     with:
       distribution: temurin
