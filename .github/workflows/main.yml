@@ -29,9 +29,11 @@ jobs:
 
       - name: Build APK
         run: |
+          # बाहर रूट फोल्डर से ही Gradle चलाएं (कहीं अंदर जाने की जरूरत नहीं है)
           if [ ! -f "gradlew" ]; then
             gradle wrapper --gradle-version 8.7
           fi
+          
           chmod +x gradlew
           ./gradlew assembleDebug --stacktrace
 
