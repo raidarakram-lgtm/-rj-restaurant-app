@@ -1,6 +1,6 @@
-Name: RJ Android APK Build
+name: RJ Android APK Build
 
-"on":
+on:
   workflow_dispatch:
   push:
     branches:
@@ -36,7 +36,6 @@ jobs:
 
       - name: Build RJ APK
         run: |
-          # Gradlew को एक्जीक्यूटेबल परमिशन दें
           chmod +x gradlew || true
           
           if [ -f "settings.gradle" ]; then
