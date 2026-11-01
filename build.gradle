@@ -7,6 +7,14 @@ android {
     namespace 'com.rj.restaurantbilling'
     compileSdk 34
 
+    sourceSets {
+        main {
+            manifest.srcFile 'AndroidManifest.xml'
+            java.srcDirs = ['.']
+            res.srcDirs = ['res']
+        }
+    }
+
     defaultConfig {
         applicationId 'com.rj.restaurantbilling'
         minSdk 24
