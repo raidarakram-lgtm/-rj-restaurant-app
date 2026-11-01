@@ -1,4 +1,9 @@
 name: RJ Android APK Build
+
+on:
+push:
+branches:
+- main
   - name: Set up JDK
     uses: actions/setup-java@v5
     with:
