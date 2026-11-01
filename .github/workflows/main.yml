@@ -1,4 +1,4 @@
-steps:
+  name: RJ Android APK Build
   - name: Checkout code
     uses: actions/checkout@v4
 
