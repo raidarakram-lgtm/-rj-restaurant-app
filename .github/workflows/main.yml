@@ -11,15 +11,27 @@
 
   - name: Check project files
     run: |
-      echo "Project files:"
+      echo "===== ROOT FILES ====="
       ls -la
-      echo "Searching for Android project files:"
-      find . -maxdepth 4 $begin:math:text$ \-name build\.gradle \-o \-name settings\.gradle \-o \-name AndroidManifest\.xml $end:math:text$
+      echo "===== GRADLE AND MANIFEST FILES ====="
+      find . -maxdepth 5 -type f -name "build.gradle" -o -name "settings.gradle" -o -name "AndroidManifest.xml"
 
-  - name: Build APK
-    run: gradle assembleDebug
+  - name: Build RJ APK
+    run: |
+      if [ -f "settings.gradle" ]; then
+        gradle assembleDebug
+      elif [ -f "app/settings.gradle" ]; then
+        cd app
+        gradle assembleDebug
+      elif [ -f "app/app/settings.gradle" ]; then
+        cd app/app
+        gradle assembleDebug
+      else
+        echo "ERROR: settings.gradle not found in expected project folders"
+        exit 1
+      fi
 
-  - name: Upload APK
+  - name: Upload RJ APK
     uses: actions/upload-artifact@v4
     with:
       name: RJ-Billing-APK
