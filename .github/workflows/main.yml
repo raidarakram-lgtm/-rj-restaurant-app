@@ -1,4 +1,4 @@
-name: RJ Android APK Build
+Name: RJ Android APK Build
 
 "on":
   workflow_dispatch:
@@ -36,14 +36,17 @@ jobs:
 
       - name: Build RJ APK
         run: |
+          # Gradlew को एक्जीक्यूटेबल परमिशन दें
+          chmod +x gradlew || true
+          
           if [ -f "settings.gradle" ]; then
-            gradle assembleDebug
+            ./gradlew assembleDebug
           elif [ -f "app/settings.gradle" ]; then
             cd app
-            gradle assembleDebug
+            ../gradlew assembleDebug
           elif [ -f "app/app/settings.gradle" ]; then
             cd app/app
-            gradle assembleDebug
+            ../../gradlew assembleDebug
           else
             echo "ERROR: settings.gradle not found"
             exit 1
