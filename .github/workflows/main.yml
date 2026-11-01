@@ -27,16 +27,15 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Check project files
+      - name: Generate Gradle Wrapper & Build APK
         run: |
-          echo "ROOT FILES"
-          ls -la
-          echo "ANDROID PROJECT FILES"
-          find . -maxdepth 6 -type f -name "settings.gradle" -o -name "build.gradle" -o -name "AndroidManifest.xml"
-
-      - name: Build RJ APK
-        run: |
-          chmod +x gradlew || true
+          # अगर gradlew फ़ाइल नहीं है, तो उसे जनरेट करें
+          if [ ! -f "gradlew" ]; then
+            echo "Generating gradle wrapper..."
+            gradle wrapper --gradle-version 8.7
+          fi
+          
+          chmod +x gradlew
           
           if [ -f "settings.gradle" ]; then
             ./gradlew assembleDebug
