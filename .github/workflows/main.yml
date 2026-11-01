@@ -1,8 +1,53 @@
+name: RJ Android APK Build
+
+on:
+workflow_dispatch:
+push:
+branches:
+- main
+
+permissions:
+contents: read
+
+jobs:
+build:
+runs-on: ubuntu-latest
 steps:
-  - name: Checkout code
-    uses: actions/checkout@v4
+- name: Checkout code
+uses: actions/checkout@v4
 
   - name: Set up JDK
+    uses: actions/setup-java@v5
+    with:
+      distribution: temurin
+      java-version: '17'
+  - name: Check project files
+    run: |
+      pwd
+      find . -maxdepth 5 -name settings.gradle -print
+      find . -maxdepth 5 -name build.gradle -print
+  - name: Build RJ APK
+    run: |
+      set -e
+      if [ -f "./gradlew" ]; then
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./settings.gradle" ]; then
+        gradle assembleDebug --stacktrace
+      elif [ -f "./app/settings.gradle" ]; then
+        cd app
+        gradle assembleDebug --stacktrace
+      else
+        echo "ERROR: Android project settings.gradle not found"
+        exit 1
+      fi
+  - name: Upload RJ APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: RJ-Billing-APK
+      path: '**/build/outputs/apk/debug/*.apk'
+      if-no-files-found: error
+        - name: Set up JDK
     uses: actions/setup-java@v5
     with:
       distribution: temurin
