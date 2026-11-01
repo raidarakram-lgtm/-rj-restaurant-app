@@ -27,27 +27,13 @@ jobs:
         with:
           gradle-version: '8.7'
 
-      - name: Generate Gradle Wrapper & Build APK
+      - name: Build APK
         run: |
           if [ ! -f "gradlew" ]; then
-            echo "Generating gradle wrapper..."
             gradle wrapper --gradle-version 8.7
           fi
-          
           chmod +x gradlew
-          
-          if [ -f "settings.gradle" ]; then
-            ./gradlew assembleDebug --stacktrace
-          elif [ -f "app/settings.gradle" ]; then
-            cd app
-            ../gradlew assembleDebug --stacktrace
-          elif [ -f "app/app/settings.gradle" ]; then
-            cd app/app
-            ../../gradlew assembleDebug --stacktrace
-          else
-            echo "ERROR: settings.gradle not found"
-            exit 1
-          fi
+          ./gradlew assembleDebug --stacktrace
 
       - name: Upload RJ APK
         if: success()
