@@ -1,48 +1,58 @@
 name: RJ Android APK Build
 
 on:
-push:
-branches:
-- main
-workflow_dispatch:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
 
 permissions:
-contents: read
-  - name: Set up JDK
-    uses: actions/setup-java@v5
-    with:
-      distribution: temurin
-      java-version: '17'
+  contents: read
 
-  - name: Set up Gradle
-    uses: gradle/actions/setup-gradle@v4
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
 
-  - name: Check project files
-    run: |
-      echo "Checking project files"
-      ls -la
-      find . -maxdepth 5 -name settings.gradle -print
-      find . -maxdepth 5 -name build.gradle -print
+      - name: Set up JDK
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '17'
 
-  - name: Build RJ APK
-    run: |
-      set -e
-      if [ -f "./gradlew" ]; then
-        chmod +x ./gradlew
-        ./gradlew assembleDebug --stacktrace
-      elif [ -f "./settings.gradle" ]; then
-        gradle assembleDebug --stacktrace
-      elif [ -f "./app/settings.gradle" ]; then
-        cd app
-        gradle assembleDebug --stacktrace
-      else
-        echo "ERROR: Android project settings.gradle not found"
-        exit 1
-      fi
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
 
-  - name: Upload RJ APK
-    uses: actions/upload-artifact@v4
-    with:
-      name: RJ-Billing-APK
-      path: '**/build/outputs/apk/debug/*.apk'
-      if-no-files-found: error
+      - name: Generate Gradle Wrapper & Build APK
+        run: |
+          if [ ! -f "gradlew" ]; then
+            echo "Generating gradle wrapper..."
+            gradle wrapper --gradle-version 8.7
+          fi
+          
+          chmod +x gradlew
+          
+          if [ -f "settings.gradle" ]; then
+            ./gradlew assembleDebug
+          elif [ -f "app/settings.gradle" ]; then
+            cd app
+            ../gradlew assembleDebug
+          elif [ -f "app/app/settings.gradle" ]; then
+            cd app/app
+            ../../gradlew assembleDebug
+          else
+            echo "ERROR: settings.gradle not found"
+            exit 1
+          fi
+
+      - name: Upload RJ APK
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: RJ-Billing-APK
+          path: '**/build/outputs/apk/debug/*.apk'
+          if-no-files-found: error
