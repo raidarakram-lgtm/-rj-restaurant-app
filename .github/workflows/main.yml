@@ -37,13 +37,13 @@ jobs:
           echo "BUILD FILES"
           find . -maxdepth 6 -type f -name "build.gradle" -print
 
-      - name: Build RJ APK
+            - name: Build RJ APK
         run: |
           set -e
-          if [ -f "./gradlew" ]; then
-            chmod +x ./gradlew
-            ./gradlew assembleDebug --stacktrace
-          elif [ -f "./settings.gradle" ]; then
+          echo "Checking Android project location..."
+          find . -maxdepth 5 -name settings.gradle -print
+
+          if [ -f "./settings.gradle" ]; then
             gradle assembleDebug --stacktrace
           elif [ -f "./app/settings.gradle" ]; then
             cd app
@@ -52,14 +52,6 @@ jobs:
             cd app/app
             gradle assembleDebug --stacktrace
           else
-            echo "ERROR: settings.gradle not found"
+            echo "ERROR: Android settings.gradle not found"
             exit 1
           fi
-
-      - name: Upload RJ APK
-        if: success()
-        uses: actions/upload-artifact@v4
-        with:
-          name: RJ-Billing-APK
-          path: '**/build/outputs/apk/debug/*.apk'
-          if-no-files-found: error
