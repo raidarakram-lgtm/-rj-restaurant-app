@@ -6,31 +6,103 @@ push:
 branches:
 - main
 
+permissions:
+contents: read
+
 jobs:
 build:
+name: Build RJ Android APK
 runs-on: ubuntu-latest
+
 steps:
-- name: Checkout code
-uses: actions/checkout@v4
+  - name: Checkout code
+    uses: actions/checkout@v4
+  - name: Set up JDK
+    uses: actions/setup-java@v5
+    with:
+      distribution: temurin
+      java-version: '17'
+  - name: Set up Gradle
+    uses: gradle/actions/setup-gradle@v4
+  - name: Show project files
+    run: |
+      echo "Project folders:"
+      ls -la
+      echo "Gradle settings files:"
+      find . -maxdepth 5 -name settings.gradle -print
+      echo "Gradle build files:"
+      find . -maxdepth 5 -name build.gradle -print
+  - name: Build RJ APK
+    run: |
+      set -e
+      if [ -f "./gradlew" ]; then
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./settings.gradle" ]; then
+        gradle assembleDebug --stacktrace
+      elif [ -f "./app/gradlew" ]; then
+        cd app
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./app/settings.gradle" ]; then
+        cd app
+        gradle assembleDebug --stacktrace
+      else
+        echo "ERROR: settings.gradle or gradlew was not found."
+        exit 1
+      fi
+  - name: Upload RJ APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: RJ-Billing-APK
+      path: '**/build/outputs/apk/debug/*.apk'
+      if-no-files-found: error
+      steps:
+  - name: Checkout code
+    uses: actions/checkout@v4
 
   - name: Set up JDK
     uses: actions/setup-java@v5
     with:
       distribution: temurin
       java-version: '17'
-  - name: Check files
-    run: |
-      pwd
-      find . -maxdepth 5 -name settings.gradle -print
-      find . -maxdepth 5 -name build.gradle -print
-        - name: Set up JDK
-    uses: actions/setup-java@v5
-    with:
-      distribution: temurin
-      java-version: '17'
 
-  - name: Check files
+  - name: Set up Gradle
+    uses: gradle/actions/setup-gradle@v4
+
+  - name: Show project files
     run: |
-      pwd
+      echo "Project folders:"
+      ls -la
+      echo "Gradle settings files:"
       find . -maxdepth 5 -name settings.gradle -print
+      echo "Gradle build files:"
       find . -maxdepth 5 -name build.gradle -print
+
+  - name: Build RJ APK
+    run: |
+      set -e
+
+      if [ -f "./gradlew" ]; then
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./settings.gradle" ]; then
+        gradle assembleDebug --stacktrace
+      elif [ -f "./app/gradlew" ]; then
+        cd app
+        chmod +x ./gradlew
+        ./gradlew assembleDebug --stacktrace
+      elif [ -f "./app/settings.gradle" ]; then
+        cd app
+        gradle assembleDebug --stacktrace
+      else
+        echo "ERROR: settings.gradle or gradlew was not found."
+        exit 1
+      fi
+
+  - name: Upload RJ APK
+    uses: actions/upload-artifact@v4
+    with:
+      name: RJ-Billing-APK
+      path: '**/build/outputs/apk/debug/*.apk'
+      if-no-files-found: error
