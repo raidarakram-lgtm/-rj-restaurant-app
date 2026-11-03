@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "803051421708",
+    "project_id": "rj-billing-app",
+    "storage_bucket": "rj-billing-app.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:803051421708:android:d9a6ad2aec87d4c349ee29",
+        "android_client_info": {
+          "package_name": "com.rj.billing.app"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDM06RpXjspQnYx5uD_JKwnkQDvffJMRy4"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
