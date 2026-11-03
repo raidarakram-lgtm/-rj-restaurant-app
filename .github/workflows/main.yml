@@ -18,10 +18,8 @@ jobs:
         distribution: 'temurin'
         java-version: '17'
 
-    - name: Build with Gradle
-      uses: gradle/gradle-build-action@v2
-      with:
-        arguments: assembleDebug
+    - name: Build APK with System Gradle
+      run: gradle assembleDebug
 
     - name: Upload RJ APK
       uses: actions/upload-artifact@v4
