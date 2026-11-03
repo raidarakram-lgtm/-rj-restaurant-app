@@ -3,11 +3,9 @@
 
     <application
         android:allowBackup="true"
-    
         android:label="RJ Restaurant"
-    
         android:supportsRtl="true"
-        android:theme="@style/Theme.AppCompat.Light.NoActionBar">
+        android:theme="@android:style/Theme.Light.NoTitleBar">
         
         <activity
             android:name=".MainActivity"
