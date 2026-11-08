@@ -9,12 +9,11 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <style>
-        /* Custom scrollbar for item list */
         #itemList::-webkit-scrollbar, #orderList::-webkit-scrollbar, #categoryList::-webkit-scrollbar {
             width: 6px;
         }
         #itemList::-webkit-scrollbar-thumb, #orderList::-webkit-scrollbar-thumb, #categoryList::-webkit-scrollbar-thumb {
-            background-color: #4b5563; /* gray-600 */
+            background-color: #4b5563;
             border-radius: 3px;
         }
         #categoryList::-webkit-scrollbar {
@@ -27,9 +26,9 @@
     <!-- Top Header -->
     <header class="bg-gray-900 border-b border-gray-800 p-3 flex justify-between items-center">
         <div class="flex items-center gap-3">
-            <img src="https://i.ibb.co/Pj0v6QW/rj-logo.png" alt="RJ Logo" class="h-10 w-10 rounded-full bg-gray-800 p-1">
+            <div class="bg-red-600 font-bold px-3 py-1.5 rounded-lg text-white">RJ</div>
             <div>
-                <h1 class="font-bold text-lg">New Order & Billing</h1>
+                <h1 class="font-bold text-base sm:text-lg">New Order & Billing</h1>
                 <p class="text-xs text-gray-400">RJ Restaurant POS</p>
             </div>
         </div>
@@ -79,7 +78,7 @@
                 <button onclick="filterItems('Combo')" class="w-full bg-gray-800 text-gray-300 p-2 rounded-lg text-xs font-medium flex flex-col items-center gap-1 text-center hover:bg-gray-700">
                     <span class="text-lg">🍱</span> Combo
                 </button>
-                 <button onclick="filterItems('Others')" class="w-full bg-gray-800 text-gray-300 p-2 rounded-lg text-xs font-medium flex flex-col items-center gap-1 text-center hover:bg-gray-700">
+                <button onclick="filterItems('Others')" class="w-full bg-gray-800 text-gray-300 p-2 rounded-lg text-xs font-medium flex flex-col items-center gap-1 text-center hover:bg-gray-700">
                     <span class="text-lg">🌐</span> Others
                 </button>
             </div>
@@ -89,7 +88,7 @@
                 <!-- Search Bar -->
                 <input type="text" id="itemSearch" onkeyup="searchItems()" placeholder="Search item..." class="w-full bg-gray-800 border border-gray-700 px-3 py-2 rounded-lg text-sm text-white outline-none focus:border-amber-500">
 
-                <!-- Item Tags (Filter) -->
+                <!-- Item Tags -->
                 <div class="flex gap-2 overflow-x-auto pb-1 text-xs">
                     <button onclick="filterItems('all')" class="bg-red-600 text-white px-3 py-1 rounded-full whitespace-nowrap">All</button>
                     <button onclick="filterItems('Veg')" class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full whitespace-nowrap hover:bg-gray-700">Veg</button>
@@ -97,26 +96,21 @@
                     <button onclick="filterItems('Beverages')" class="bg-gray-800 text-gray-300 px-3 py-1 rounded-full whitespace-nowrap hover:bg-gray-700">Beverages</button>
                 </div>
 
-                <!-- Items Grid/List -->
-                <div id="itemList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto max-h-[50vh] md:max-h-[75vh] pr-1">
-                    <!-- Items will be injected here by JS -->
-                </div>
+                <!-- Items Grid -->
+                <div id="itemList" class="grid grid-cols-1 sm:grid-cols-2 gap-2 overflow-y-auto max-h-[50vh] md:max-h-[75vh] pr-1"></div>
             </div>
         </div>
 
         <!-- Right Billing Panel -->
         <div class="md:col-span-5 bg-gray-900 rounded-xl p-3 border border-gray-800 flex flex-col justify-between mt-2 md:mt-0">
             <div>
-                <!-- New Order / Billing Switch -->
                 <div class="grid grid-cols-2 gap-0 text-sm font-semibold border border-gray-800 rounded-lg mb-4 bg-gray-800 overflow-hidden">
                     <button class="bg-red-600 text-white py-2">New Order</button>
                     <button class="text-gray-400 py-2 hover:bg-gray-700">Billing</button>
                 </div>
 
-                <!-- Order Items Header -->
                 <h2 class="text-sm font-semibold text-gray-400 mb-2">Order Items</h2>
                 <div id="orderList" class="space-y-2 max-h-40 overflow-y-auto mb-4 text-sm border-y border-gray-800 py-2 pr-1">
-                    <!-- Added items will be injected here -->
                     <p class="text-xs text-gray-600 text-center py-4">No items added yet.</p>
                 </div>
             </div>
@@ -142,13 +136,13 @@
 
                 <!-- Payment Methods -->
                 <div class="grid grid-cols-3 gap-2 pt-2 border-t border-gray-800">
-                    <button class="bg-emerald-600/20 border border-emerald-700 text-emerald-400 hover:bg-emerald-900/50 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
+                    <button class="bg-emerald-600/20 border border-emerald-700 text-emerald-400 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
                         <span class="text-base">💵</span> Cash
                     </button>
-                    <button class="bg-gray-800 text-gray-400 hover:bg-gray-700 border border-gray-700 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
+                    <button class="bg-gray-800 text-gray-400 border border-gray-700 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
                         <span class="text-base">💳</span> Card
                     </button>
-                    <button class="bg-gray-800 text-gray-400 hover:bg-gray-700 border border-gray-700 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
+                    <button class="bg-gray-800 text-gray-400 border border-gray-700 py-2 rounded-lg text-xs font-bold flex flex-col items-center gap-0.5">
                         <span class="text-base">👤</span> Due
                     </button>
                 </div>
@@ -163,24 +157,7 @@
         </div>
     </div>
 
-    <!-- Footer Nav (Optional, matching original) -->
-    <footer class="bg-gray-900 border-t border-gray-800 grid grid-cols-4 text-center text-xs p-2 md:hidden">
-        <button class="text-red-500 flex flex-col items-center gap-1">
-            <span class="text-lg">🛒</span> New Order
-        </button>
-        <button class="text-gray-500 flex flex-col items-center gap-1 hover:text-gray-300">
-            <span class="text-lg">🍽️</span> Running Tables
-        </button>
-        <button class="text-gray-500 flex flex-col items-center gap-1 hover:text-gray-300">
-            <span class="text-lg">📊</span> Reports
-        </button>
-        <button class="text-gray-500 flex flex-col items-center gap-1 hover:text-gray-300">
-            <span class="text-lg">⚙️</span> Settings
-        </button>
-    </footer>
-
     <script>
-        // --- Firebase Config (matching your project) ---
         const firebaseConfig = {
             apiKey: "AIzaSyDM06RpXjspQnYx5uD_JKwnkQDvffJMRy4",
             databaseURL: "https://rj-billing-app-default-rtdb.firebaseio.com/",
@@ -189,9 +166,8 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
-        const ordersRef = db.ref('orders/table_T3'); // Ref to Table T3's orders
+        const ordersRef = db.ref('orders/table_T3');
 
-        // --- Restaurant Data ---
         const allItems = [
             { id: 1, name: "Margherita Pizza", price: 180, category: "Pizza", tag: "Veg" },
             { id: 2, name: "Veg Burger", price: 120, category: "Pizza", tag: "Veg" },
@@ -213,21 +189,17 @@
         ];
 
         let currentOrder = [];
-        let currentFilter = 'all';
 
-        // --- UI Functions ---
         function renderItems(itemsToRender) {
             const itemList = document.getElementById('itemList');
             itemList.innerHTML = '';
-
             if (itemsToRender.length === 0) {
                 itemList.innerHTML = '<p class="text-xs text-gray-600 col-span-2 py-4">No items found.</p>';
                 return;
             }
-
             itemsToRender.forEach(item => {
                 itemList.innerHTML += `
-                    <div class="flex justify-between items-center bg-gray-800 p-2 rounded-lg border border-gray-800 hover:border-gray-700">
+                    <div class="flex justify-between items-center bg-gray-800 p-2 rounded-lg border border-gray-800">
                         <div>
                             <p class="font-medium text-sm">${item.name}</p>
                             <p class="text-xs text-amber-400">₹${item.price}</p>
@@ -239,17 +211,6 @@
         }
 
         function filterItems(category) {
-            currentFilter = category;
-            const buttons = document.querySelectorAll('#categoryList button');
-            buttons.forEach(btn => btn.classList.remove('bg-red-600', 'text-white'));
-            buttons.forEach(btn => {
-                if(btn.innerText.toLowerCase().includes(category.toLowerCase()) || (category === 'all' && btn.innerText.toLowerCase().includes('all'))){
-                     btn.classList.add('bg-red-600', 'text-white');
-                } else {
-                     btn.classList.add('bg-gray-800', 'text-gray-300');
-                }
-            });
-
             if (category === 'all') {
                 renderItems(allItems);
             } else {
@@ -299,7 +260,7 @@
                 `;
             });
 
-            let tax = Math.round(subTotal * 0.05); // 5% GST
+            let tax = Math.round(subTotal * 0.05);
             let grandTotal = subTotal + tax;
 
             orderList.innerHTML = html;
@@ -308,7 +269,6 @@
             grandTotalElem.innerText = '₹' + grandTotal;
         }
 
-        // --- Order Logic ---
         function addItem(name, price) {
             const existingItem = currentOrder.find(item => item.name === name);
             if (existingItem) {
@@ -342,7 +302,6 @@
             if (confirm('क्या आप ऑर्डर क्लियर करना चाहते हैं?')) {
                 currentOrder = [];
                 updateOrderUI();
-                filterItems('all');
             }
         }
 
@@ -351,20 +310,15 @@
                 alert('ऑर्डर में कोई आइटम नहीं है!');
                 return;
             }
-
-            const orderData = {
+            ordersRef.push({
                 table: "T3",
                 persons: 2,
                 items: currentOrder,
-                subTotal: document.getElementById('subTotal').innerText,
-                tax: document.getElementById('taxAmount').innerText,
                 total: document.getElementById('grandTotal').innerText,
                 timestamp: firebase.database.ServerValue.TIMESTAMP
-            };
-
-            ordersRef.push(orderData, (error) => {
+            }, (error) => {
                 if (error) {
-                    alert('ऑर्डर सेव करने में त्रुटि हुई।');
+                    alert('सेव करने में त्रुटि हुई।');
                 } else {
                     alert('ऑर्डर सफलतापूर्वक सेव हो गया!');
                     currentOrder = [];
@@ -373,10 +327,8 @@
             });
         }
         
-        // --- Initialization ---
         window.onload = function() {
             renderItems(allItems);
-            filterItems('all'); // Set default category
         };
     </script>
 </body>
