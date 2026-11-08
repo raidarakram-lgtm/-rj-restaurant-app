@@ -8,135 +8,138 @@
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-database-compat.js"></script>
     <style>
-        ::-webkit-scrollbar { width: 4px; height: 4px; }
-        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 2px; }
+        ::-webkit-scrollbar { width: 5px; height: 5px; }
+        ::-webkit-scrollbar-thumb { background: #374151; border-radius: 4px; }
     </style>
 </head>
-<body class="bg-gray-950 text-white h-screen flex flex-col overflow-hidden text-xs">
+<body class="bg-slate-950 text-white h-screen flex flex-col overflow-hidden font-sans text-xs">
     
-    <!-- Top Header -->
-    <header class="bg-gray-900 border-b border-gray-800 px-3 py-2 flex justify-between items-center shrink-0">
-        <div class="flex items-center gap-2">
-            <button class="text-gray-300 text-lg">☰</button>
-            <div class="bg-white text-gray-950 font-black px-2 py-0.5 rounded text-sm tracking-wider flex items-center gap-1">
-                <span class="text-red-600">R</span>J
+    <!-- Top Bar -->
+    <header class="bg-slate-900 border-b border-slate-800 px-4 py-2.5 flex justify-between items-center shrink-0">
+        <div class="flex items-center gap-3">
+            <div class="bg-emerald-600 text-white font-black px-2.5 py-1 rounded text-sm tracking-wider flex items-center gap-1 shadow">
+                <span>RJ</span> POS
             </div>
-            <span class="font-bold text-sm text-gray-200">New Order & Billing</span>
+            <span class="font-bold text-sm text-slate-200">Le Gourmet Restaurant</span>
         </div>
-        <div class="flex items-center gap-4 text-gray-300 text-base">
-            <span>🔔</span>
-            <span>⋮</span>
+        <div class="flex items-center gap-4 text-slate-300 text-xs">
+            <span class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700 text-emerald-400 font-medium">🟢 Online</span>
+            <span class="bg-slate-800 px-3 py-1 rounded-full border border-slate-700">🕒 <span id="liveTime"></span></span>
+            <span class="bg-emerald-700/30 text-emerald-300 px-3 py-1 rounded-full border border-emerald-600/50 font-semibold">Cash Register Open</span>
         </div>
     </header>
 
-    <!-- Main Layout -->
-    <div class="flex-1 grid grid-cols-1 md:grid-cols-12 gap-1 p-1.5 overflow-hidden bg-gray-950">
+    <!-- Main Workspace -->
+    <div class="flex-1 grid grid-cols-12 overflow-hidden bg-slate-950">
         
-        <!-- Left: Categories + Items -->
-        <div class="md:col-span-7 grid grid-cols-12 gap-1.5 bg-gray-900 p-1.5 rounded-lg border border-gray-800 overflow-hidden">
-            
-            <!-- Category Sidebar -->
-            <div class="col-span-3 overflow-y-auto space-y-1 pr-1 border-r border-gray-800">
-                <button onclick="filterCategory('all')" id="cat-all" class="w-full bg-red-600 text-white p-2 rounded-md font-medium flex flex-col items-center gap-0.5 text-[11px] shadow">
-                    <span class="text-sm">🍽️</span> All
+        <!-- Left Sidebar Navigation -->
+        <nav class="col-span-2 bg-slate-900 border-r border-slate-800 flex flex-col justify-between py-3 px-2 shrink-0">
+            <div class="space-y-1">
+                <button onclick="switchTab('pos')" id="nav-pos" class="w-full bg-emerald-600 text-white p-2.5 rounded-lg font-bold flex items-center gap-2 text-left shadow">
+                    <span>🛒</span> Point of Sale
                 </button>
-                <button onclick="filterCategory('Starters')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🍗</span> Starters
+                <button onclick="switchTab('tables')" id="nav-tables" class="w-full text-slate-400 hover:bg-slate-800 p-2.5 rounded-lg font-medium flex items-center gap-2 text-left">
+                    <span>🪑</span> Tables
                 </button>
-                <button onclick="filterCategory('Soups')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🥣</span> Soups
+                <button onclick="switchTab('products')" id="nav-products" class="w-full text-slate-400 hover:bg-slate-800 p-2.5 rounded-lg font-medium flex items-center gap-2 text-left">
+                    <span>🍔</span> Products
                 </button>
-                <button onclick="filterCategory('Indian Breads')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🫓</span> Breads
+                <button onclick="switchTab('reports')" id="nav-reports" class="w-full text-slate-400 hover:bg-slate-800 p-2.5 rounded-lg font-medium flex items-center gap-2 text-left">
+                    <span>📊</span> Reports & Kharcha
                 </button>
-                <button onclick="filterCategory('Rice & Biryani')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🍚</span> Biryani
-                </button>
-                <button onclick="filterCategory('Pizza')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🍕</span> Pizza
-                </button>
-                <button onclick="filterCategory('Beverages')" class="w-full bg-gray-800 text-gray-300 p-1.5 rounded-md hover:bg-gray-700 flex flex-col items-center gap-0.5 text-[11px]">
-                    <span>🥤</span> Drinks
+                <button onclick="switchTab('settings')" id="nav-settings" class="w-full text-slate-400 hover:bg-slate-800 p-2.5 rounded-lg font-medium flex items-center gap-2 text-left">
+                    <span>⚙️</span> Settings
                 </button>
             </div>
+            <div class="border-t border-slate-800 pt-3 text-slate-400">
+                <p class="font-bold text-slate-200">Eshrar Ahmad</p>
+                <p class="text-[10px] text-slate-500">Manager / Admin</p>
+            </div>
+        </nav>
 
-            <!-- Items Section -->
-            <div class="col-span-9 flex flex-col gap-2 overflow-hidden pl-1">
-                <input type="text" id="searchBox" onkeyup="handleSearch()" placeholder="🔍 Search item..." class="bg-gray-800 border border-gray-700 px-2.5 py-1.5 rounded-md text-white outline-none focus:border-red-500">
-                
-                <div class="flex gap-1 overflow-x-auto pb-1 shrink-0 text-[11px]">
-                    <button onclick="filterTag('all')" class="bg-red-600 px-2.5 py-0.5 rounded-full whitespace-nowrap font-medium">All</button>
-                    <button onclick="filterTag('Veg')" class="bg-gray-800 text-gray-300 px-2.5 py-0.5 rounded-full whitespace-nowrap">Veg</button>
-                    <button onclick="filterTag('Non-Veg')" class="bg-gray-800 text-gray-300 px-2.5 py-0.5 rounded-full whitespace-nowrap">Non-Veg</button>
-                    <button onclick="filterTag('Beverages')" class="bg-gray-800 text-gray-300 px-2.5 py-0.5 rounded-full whitespace-nowrap">Beverages</button>
+        <!-- Center: POS Catalog Area -->
+        <main class="col-span-7 flex flex-col p-3 overflow-hidden bg-slate-900/50">
+            <div class="flex gap-3 mb-3 shrink-0">
+                <div class="relative flex-1">
+                    <input type="text" id="searchBox" onkeyup="handleSearch()" placeholder="Search for a product..." class="w-full bg-slate-900 border border-slate-700 pl-8 pr-3 py-2 rounded-lg text-white outline-none focus:border-emerald-500 text-xs">
+                    <span class="absolute left-2.5 top-2.5 text-slate-400">🔍</span>
                 </div>
-
-                <div id="itemList" class="flex-1 overflow-y-auto space-y-1.5 pr-1"></div>
+                <select id="catSelect" onchange="filterCategory(this.value)" class="bg-slate-900 border border-slate-700 px-3 py-2 rounded-lg text-slate-300 outline-none text-xs">
+                    <option value="all">All categories</option>
+                    <option value="Starters">Starters</option>
+                    <option value="Main Course">Main Course</option>
+                    <option value="Desserts">Desserts</option>
+                    <option value="Beverages">Beverages</option>
+                </select>
             </div>
-        </div>
 
-        <!-- Right: Billing & Order Panel -->
-        <div class="md:col-span-5 bg-gray-900 p-2 rounded-lg border border-gray-800 flex flex-col justify-between overflow-hidden">
+            <!-- Product Cards Grid -->
+            <div id="productGrid" class="flex-1 grid grid-cols-3 gap-3 overflow-y-auto pr-1"></div>
+
+            <!-- Bottom Category Pills -->
+            <div class="flex gap-2 pt-3 overflow-x-auto shrink-0 border-t border-slate-800">
+                <button onclick="filterCategory('all')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap border border-slate-700">All Items</button>
+                <button onclick="filterCategory('Starters')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap border border-slate-700">Starters</button>
+                <button onclick="filterCategory('Main Course')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap border border-slate-700">Main Course</button>
+                <button onclick="filterCategory('Desserts')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap border border-slate-700">Desserts</button>
+                <button onclick="filterCategory('Beverages')" class="bg-slate-800 hover:bg-slate-700 text-slate-200 px-4 py-2 rounded-lg font-medium whitespace-nowrap border border-slate-700">Beverages</button>
+            </div>
+        </main>
+
+        <!-- Right: Cart & Billing Panel -->
+        <aside class="col-span-3 bg-slate-900 border-l border-slate-800 flex flex-col justify-between p-3 overflow-hidden">
             <div>
-                <!-- Top Tabs -->
-                <div class="grid grid-cols-2 bg-gray-800 rounded-md p-0.5 mb-2 font-bold text-center">
-                    <div class="bg-red-600 text-white py-1 rounded">New Order</div>
-                    <div class="text-gray-400 py-1">Billing</div>
+                <div class="flex justify-between items-center border-b border-slate-800 pb-2 mb-2">
+                    <span class="font-bold text-sm text-slate-200 flex items-center gap-1.5">🛒 Cart <span id="cartCount" class="bg-emerald-600 text-white px-2 py-0.5 rounded-full text-[10px]">0</span></span>
+                    <button onclick="clearCart()" class="text-rose-400 hover:underline text-[11px]">Clear All</button>
                 </div>
 
-                <!-- Table & Persons Info Bar -->
-                <div class="grid grid-cols-2 bg-gray-800/80 border border-gray-700 rounded-md p-1.5 mb-2 text-center">
-                    <div class="border-r border-gray-700">
-                        <span class="text-[10px] text-gray-400 block">Table No.</span>
-                        <span class="font-black text-sm text-amber-400">🚪 T3</span>
-                    </div>
-                    <div>
-                        <span class="text-[10px] text-gray-400 block">Persons</span>
-                        <span class="font-black text-sm text-amber-400">👥 2</span>
-                    </div>
-                </div>
-
-                <!-- Order Items Header -->
-                <div class="text-[11px] font-bold text-gray-400 border-b border-gray-800 pb-1 mb-1">Order Items</div>
-                
-                <div id="orderList" class="space-y-1.5 max-h-36 overflow-y-auto pr-1">
-                    <p class="text-gray-500 text-center py-4">No items added yet.</p>
+                <!-- Cart Items List -->
+                <div id="cartList" class="space-y-2 max-h-[38vh] overflow-y-auto pr-1">
+                    <p class="text-slate-500 text-center py-6">Cart is empty.</p>
                 </div>
             </div>
 
-            <!-- Calculation & Action Buttons -->
-            <div class="border-t border-gray-800 pt-2 space-y-1.5 shrink-0">
-                <div class="flex justify-between text-gray-400">
+            <!-- Calculations & Checkout -->
+            <div class="border-t border-slate-800 pt-2 space-y-1.5 shrink-0 text-xs">
+                <div class="flex justify-between text-slate-400">
                     <span>Sub Total</span>
                     <span id="subTotal" class="text-white font-semibold">₹0</span>
                 </div>
-                <div class="flex justify-between text-gray-400">
+                <div class="flex justify-between text-slate-400 items-center">
+                    <span>Discount (%)</span>
+                    <input type="number" id="discountInput" value="0" oninput="calculateTotals()" class="w-16 bg-slate-800 border border-slate-700 px-2 py-0.5 rounded text-right text-white outline-none">
+                </div>
+                <div class="flex justify-between text-slate-400">
                     <span>Tax (GST 5%)</span>
                     <span id="taxAmount" class="text-white font-semibold">₹0</span>
                 </div>
-                <div class="flex justify-between font-black text-sm bg-gray-800 px-2.5 py-1.5 rounded border border-gray-700">
+                <div class="flex justify-between font-black text-sm bg-slate-800/80 px-3 py-2 rounded-lg border border-slate-700">
                     <span>Total</span>
-                    <span id="grandTotal" class="text-amber-400 text-base">₹0</span>
+                    <span id="grandTotal" class="text-emerald-400 text-base">₹0</span>
                 </div>
 
-                <div class="grid grid-cols-3 gap-1 pt-1">
-                    <button onclick="saveOrder()" class="bg-emerald-600 hover:bg-emerald-500 text-white py-1.5 rounded font-bold shadow">SAVE</button>
-                    <button onclick="window.print()" class="bg-blue-600 hover:bg-blue-500 text-white py-1.5 rounded font-bold shadow">PRINT</button>
-                    <button onclick="clearOrder()" class="bg-amber-600 hover:bg-amber-500 text-white py-1.5 rounded font-bold shadow">KOT</button>
+                <div class="grid grid-cols-3 gap-1.5 pt-1">
+                    <button onclick="checkout('Cash')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 py-1.5 rounded-lg font-bold text-center">Cash</button>
+                    <button onclick="checkout('Card')" class="bg-slate-800 hover:bg-slate-700 border border-slate-700 py-1.5 rounded-lg font-bold text-center">Card</button>
+                    <button onclick="checkout('Due')" class="bg-amber-700/40 text-amber-300 border border-amber-600/40 py-1.5 rounded-lg font-bold text-center">Due</button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-1.5 pt-1">
+                    <button onclick="saveOrderFirebase()" class="bg-emerald-600 hover:bg-emerald-500 text-white py-2 rounded-lg font-bold shadow text-center">SAVE ORDER</button>
+                    <button onclick="window.print()" class="bg-sky-600 hover:bg-sky-500 text-white py-2 rounded-lg font-bold shadow text-center">PRINT / KOT</button>
                 </div>
             </div>
-        </div>
+        </aside>
     </div>
 
-    <!-- Bottom Navigation Bar -->
-    <footer class="bg-gray-900 border-t border-gray-800 grid grid-cols-4 text-center py-1.5 shrink-0 text-[10px] font-medium">
-        <button class="text-red-500 flex flex-col items-center gap-0.5"><span>🛒</span> New Order</button>
-        <button class="text-gray-400 flex flex-col items-center gap-0.5"><span>🪑</span> Running Tables</button>
-        <button class="text-gray-400 flex flex-col items-center gap-0.5"><span>📊</span> Reports</button>
-        <button class="text-gray-400 flex flex-col items-center gap-0.5"><span>⚙️</span> Settings</button>
-    </footer>
-
     <script>
+        // Clock
+        setInterval(() => {
+            document.getElementById('liveTime').innerText = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+        }, 1000);
+
+        // Firebase Setup
         const firebaseConfig = {
             apiKey: "AIzaSyDM06RpXjspQnYx5uD_JKwnkQDvffJMRy4",
             databaseURL: "https://rj-billing-app-default-rtdb.firebaseio.com/",
@@ -145,109 +148,142 @@
         };
         firebase.initializeApp(firebaseConfig);
         const db = firebase.database();
-        const ordersRef = db.ref('orders/table_T3');
+        const ordersRef = db.ref('orders');
 
-        const menuItems = [
-            { name: "Margherita Pizza", price: 180, category: "Pizza", tag: "Veg" },
-            { name: "Veg Burger", price: 120, category: "Pizza", tag: "Veg" },
-            { name: "Cold Coffee", price: 80, category: "Beverages", tag: "Beverages" },
-            { name: "French Fries", price: 60, category: "Starters", tag: "Veg" },
-            { name: "Paneer Pizza", price: 200, category: "Pizza", tag: "Veg" },
-            { name: "Chicken Biryani", price: 160, category: "Rice & Biryani", tag: "Non-Veg" },
-            { name: "Chicken Shawarma", price: 100, category: "Starters", tag: "Non-Veg" },
-            { name: "Tomato Soup", price: 60, category: "Soups", tag: "Veg" }
+        const products = [
+            { name: "Beef Tenderloin", price: 380, category: "Starters", img: "🥩" },
+            { name: "Bruschetta", price: 120, category: "Starters", img: "🍅" },
+            { name: "Caesar Salad", price: 145, category: "Starters", img: "🥗" },
+            { name: "Cappuccino", price: 95, category: "Beverages", img: "☕" },
+            { name: "Chicken Parmesan", price: 260, category: "Main Course", img: "🍗" },
+            { name: "Chocolate Lava Cake", price: 135, category: "Desserts", img: "🍫" },
+            { name: "Espresso", price: 75, category: "Beverages", img: "☕" },
+            { name: "French Lemonade", price: 80, category: "Beverages", img: "🍋" },
+            { name: "Grilled Salmon", price: 320, category: "Main Course", img: "🐟" }
         ];
 
-        let currentOrder = [];
+        let cart = [];
 
-        function renderItems(items) {
-            const list = document.getElementById('itemList');
+        function renderProducts(items) {
+            const grid = document.getElementById('productGrid');
             if(items.length === 0) {
-                list.innerHTML = '<p class="text-gray-500 text-center py-4">No items found.</p>';
+                grid.innerHTML = '<p class="text-slate-500 col-span-3 text-center py-10">No products found.</p>';
                 return;
             }
-            list.innerHTML = items.map(i => `
-                <div class="flex justify-between items-center bg-gray-800/70 p-2 rounded border border-gray-800">
+            grid.innerHTML = items.map(p => `
+                <div onclick="addToCart('${p.name}', ${p.price})" class="bg-slate-900 border border-slate-800 hover:border-emerald-500/60 p-3 rounded-xl cursor-pointer flex flex-col justify-between transition shadow-sm hover:shadow-emerald-500/10">
+                    <div class="text-2xl mb-2">${p.img}</div>
                     <div>
-                        <p class="font-semibold text-white">${i.name}</p>
-                        <p class="text-amber-400 font-bold">₹${i.price}</p>
+                        <p class="font-bold text-slate-200 text-xs">${p.name}</p>
+                        <p class="text-emerald-400 font-bold text-xs mt-1">₹${p.price}</p>
                     </div>
-                    <button onclick="addItem('${i.name}', ${i.price})" class="bg-emerald-600 hover:bg-emerald-500 text-white px-3 py-1 rounded font-bold text-[11px]">ADD</button>
                 </div>
             `).join('');
         }
 
         function filterCategory(cat) {
-            if(cat === 'all') renderItems(menuItems);
-            else renderItems(menuItems.filter(i => i.category === cat));
-        }
-
-        function filterTag(tag) {
-            if(tag === 'all') renderItems(menuItems);
-            else renderItems(menuItems.filter(i => i.tag === tag));
+            if(cat === 'all') renderProducts(products);
+            else renderProducts(products.filter(p => p.category === cat));
         }
 
         function handleSearch() {
             let q = document.getElementById('searchBox').value.toLowerCase();
-            renderItems(menuItems.filter(i => i.name.toLowerCase().includes(q)));
+            renderProducts(products.filter(p => p.name.toLowerCase().includes(q)));
         }
 
-        function addItem(name, price) {
-            let item = currentOrder.find(i => i.name === name);
+        function addToCart(name, price) {
+            let item = cart.find(i => i.name === name);
             if(item) item.qty += 1;
-            else currentOrder.push({name, price, qty: 1});
-            updateOrderUI();
+            else cart.push({name, price, qty: 1});
+            updateCartUI();
         }
 
         function changeQty(index, delta) {
-            currentOrder[index].qty += delta;
-            if(currentOrder[index].qty <= 0) currentOrder.splice(index, 1);
-            updateOrderUI();
+            cart[index].qty += delta;
+            if(cart[index].qty <= 0) cart.splice(index, 1);
+            updateCartUI();
         }
 
-        function updateOrderUI() {
-            const list = document.getElementById('orderList');
-            if(currentOrder.length === 0) {
-                list.innerHTML = '<p class="text-gray-500 text-center py-4">No items added yet.</p>';
-                subTotal.innerText = '₹0'; taxAmount.innerText = '₹0'; grandTotal.innerText = '₹0';
+        function clearCart() {
+            cart = [];
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const list = document.getElementById('cartList');
+            document.getElementById('cartCount').innerText = cart.reduce((sum, i) => sum + i.qty, 0);
+            
+            if(cart.length === 0) {
+                list.innerHTML = '<p class="text-slate-500 text-center py-6">Cart is empty.</p>';
+                calculateTotals();
                 return;
             }
-            let sub = 0;
-            list.innerHTML = currentOrder.map((item, idx) => {
-                let total = item.price * item.qty;
-                sub += total;
-                return `
-                    <div class="flex justify-between items-center bg-gray-800 p-1.5 rounded">
-                        <div class="flex items-center gap-1.5">
-                            <button onclick="changeQty(${idx}, -1)" class="text-red-400 font-bold px-1 bg-gray-700 rounded">-</button>
-                            <span class="font-bold w-4 text-center">${item.qty}</span>
-                            <button onclick="changeQty(${idx}, 1)" class="text-emerald-400 font-bold px-1 bg-gray-700 rounded">+</button>
-                            <span class="text-gray-200">${item.name}</span>
-                        </div>
-                        <span class="text-amber-400 font-bold">₹${total}</span>
-                    </div>
-                `;
-            }).join('');
 
-            let tax = Math.round(sub * 0.05);
-            subTotal.innerText = '₹' + sub;
-            taxAmount.innerText = '₹' + tax;
-            grandTotal.innerText = '₹' + (sub + tax);
+            list.innerHTML = cart.map((item, idx) => `
+                <div class="bg-slate-800/80 border border-slate-700 p-2 rounded-lg flex justify-between items-center text-xs">
+                    <div>
+                        <p class="font-bold text-slate-200">${item.name}</p>
+                        <p class="text-slate-400 text-[10px]">₹${item.price} each</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center bg-slate-900 rounded border border-slate-700">
+                            <button onclick="changeQty(${idx}, -1)" class="px-2 py-0.5 text-rose-400 font-bold">-</button>
+                            <span class="px-2 font-bold">${item.qty}</span>
+                            <button onclick="changeQty(${idx}, 1)" class="px-2 py-0.5 text-emerald-400 font-bold">+</button>
+                        </div>
+                        <span class="text-emerald-400 font-bold w-12 text-right">₹${item.price * item.qty}</span>
+                    </div>
+                </div>
+            `).join('');
+
+            calculateTotals();
         }
 
-        function saveOrder() {
-            if(currentOrder.length === 0) { alert('ऑर्डर खाली है!'); return; }
-            ordersRef.push({ items: currentOrder, total: grandTotal.innerText, timestamp: Date.now() }, (err) => {
-                if(!err) { alert('ऑर्डर सेव हो गया!'); currentOrder = []; updateOrderUI(); }
-                else alert('त्रुटि हुई।');
+        function calculateTotals() {
+            let sub = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            let discountPercent = parseFloat(document.getElementById('discountInput').value) || 0;
+            let discountAmount = (sub * discountPercent) / 100;
+            let taxable = sub - discountAmount;
+            let tax = Math.round(taxable * 0.05);
+            let grand = taxable + tax;
+
+            document.getElementById('subTotal').innerText = '₹' + sub;
+            document.getElementById('taxAmount').innerText = '₹' + tax;
+            document.getElementById('grandTotal').innerText = '₹' + Math.round(grand);
+        }
+
+        function checkout(mode) {
+            if(cart.length === 0) { alert('Cart is empty!'); return; }
+            alert('Payment Successful via ' + mode + '!');
+            clearCart();
+        }
+
+        function saveOrderFirebase() {
+            if(cart.length === 0) { alert('No items to save!'); return; }
+            let grandTotal = document.getElementById('grandTotal').innerText;
+            ordersRef.push({
+                items: cart,
+                total: grandTotal,
+                timestamp: Date.now()
+            }, (err) => {
+                if(!err) {
+                    alert('Order synced to Firebase Cloud successfully!');
+                    clearCart();
+                } else {
+                    alert('Error syncing order.');
+                }
             });
         }
 
-        function clearOrder() {
-            if(confirm('ऑर्डर क्लियर करें?')) { currentOrder = []; updateOrderUI(); }
+        function switchTab(tab) {
+            ['pos', 'tables', 'products', 'reports', 'settings'].forEach(t => {
+                let btn = document.getElementById('nav-' + t);
+                if(btn) btn.className = t === tab ? "w-full bg-emerald-600 text-white p-2.5 rounded-lg font-bold flex items-center gap-2 text-left shadow" : "w-full text-slate-400 hover:bg-slate-800 p-2.5 rounded-lg font-medium flex items-center gap-2 text-left";
+            });
+            if(tab !== 'pos') alert(tab.toUpperCase() + ' module selected. (POS active)');
         }
 
-        renderItems(menuItems);
+        renderProducts(products);
     </script>
 </body>
 </html>
