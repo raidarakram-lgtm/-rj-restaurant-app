@@ -1,8 +1,0 @@
-{
-  "name": "RJ Restaurant Billing",
-  "short_name": "RJ Billing",
-  "start_url": "./index.html",
-  "display": "standalone",
-  "background_color": "#101b24",
-  "theme_color": "#101b24"
-}
